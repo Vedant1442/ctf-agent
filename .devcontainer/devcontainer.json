@@ -1,0 +1,15 @@
+{
+  "name": "CTF Agent (Codespaces)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y tmux && curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv sync",
+  "remoteUser": "vscode"
+}
