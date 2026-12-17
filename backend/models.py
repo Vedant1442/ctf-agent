@@ -8,7 +8,13 @@ import boto3
 from pydantic_ai.models import Model
 from pydantic_ai.models.bedrock import BedrockConverseModel, BedrockModelSettings
 from pydantic_ai.models.google import GoogleModel, GoogleModelSettings
-from pydantic_ai.models.openai import OpenAIModel, OpenAIModelSettings
+try:
+    from pydantic_ai.models.openai import OpenAIModel, OpenAIModelSettings
+except ImportError:
+    from pydantic_ai.models.openai import (
+        OpenAIChatModel as OpenAIModel,
+        OpenAIChatModelSettings as OpenAIModelSettings,
+    )
 from pydantic_ai.providers.bedrock import BedrockProvider
 from pydantic_ai.providers.google import GoogleProvider
 from pydantic_ai.providers.openai import OpenAIProvider
