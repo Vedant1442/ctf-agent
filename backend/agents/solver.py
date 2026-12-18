@@ -8,7 +8,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from pydantic_ai import Agent, RunContext
+from pydantic_ai import Agent, PromptedOutput, RunContext
 from pydantic_ai.messages import ModelRequest, UserPromptPart
 from pydantic_ai.toolsets import FunctionToolset
 from pydantic_ai.toolsets.abstract import ToolsetTool
@@ -185,7 +185,7 @@ class Solver:
             system_prompt=system_prompt,
             model_settings=model_settings,
             toolsets=[toolset],
-            output_type=FlagFound,
+            output_type=PromptedOutput(FlagFound),
         )
 
         self.tracer.event("start", challenge=self.meta.name, model=self.model_id)
