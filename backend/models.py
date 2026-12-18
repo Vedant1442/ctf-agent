@@ -120,10 +120,10 @@ def resolve_model_settings(spec: str) -> ModelSettings:
             )
         case "google":
             return GoogleModelSettings(
-                max_tokens=64_000,
+                max_tokens=16_384,
                 google_thinking_config={
-                    "thinking_level": "high",
-                    "include_thoughts": True,
+                    "thinking_level": "low",
+                    "include_thoughts": False,
                 },
             )
         case _:
